@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desafío de Matemáticas con IA</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: #333;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            padding: 30px;
+            max-width: 600px;
+            text-align: center;
+        }
+        h1 {
+            color: #5c6bc0;
+            margin-bottom: 20px;
+        }
+        .problem {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        .options {
+            text-align: left;
+            margin: 20px 0;
+        }
+        .instructions {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        .button {
+            display: inline-block;
+            background: #5c6bc0;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+        .button:hover {
+            background: #3f51b5;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .copy-text {
+            background: #fff;
+            border: 2px dashed #5c6bc0;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+            cursor: pointer;
+            position: relative;
+        }
+        .copy-text:hover {
+            background: #f0f0f0;
+        }
+        .tooltip {
+            visibility: hidden;
+            background: #333;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 5px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .copy-text:hover .tooltip {
+            visibility: visible;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Desafío de Matemáticas con IA</h1>
+        
+        <div class="problem">
+            <h2>Problema a resolver:</h2>
+            <p>5x + 6y = 20</p>
+            <p>3x + 8y = 34</p>
+        </div>
+
+        <div class="options">
+            <h3>Opciones de respuesta:</h3>
+            <p>🟢 A) x = 4, y = 0</p>
+            <p>🔵 B) x = -2, y = 5</p>
+            <p>🟡 C) x = 2, y = 5</p>
+            <p>🔴 D) x = -4, y = 6</p>
+        </div>
+
+        <div class="instructions">
+            <h3>📝 Instrucciones:</h3>
+            <ol>
+                <li>Haz clic en el botón para abrir DeepSeek Chat</li>
+                <li>Copia el texto siguiente:</li>
+            </ol>
+            
+            <div class="copy-text" onclick="copyToClipboard()">
+                <span id="text-to-copy">Tengo este sistema de ecuaciones: 
+5x + 6y = 20
+3x + 8y = 34
+
+Opciones:
+A) x=4, y=0
+B) x=-2, y=5
+C) x=2, y=5
+D) x=-4, y=6
+
+Por favor, guíame para resolverlo paso a paso. Quiero que verifiques mi procedimiento y me digas si mi respuesta final es correcta.</span>
+                <span class="tooltip">¡Haz clic para copiar!</span>
+            </div>
+            
+            <p>3. Pega el texto en el chat y sigue las instrucciones de la IA</p>
+        </div>
+
+        <a href="https://chat.deepseek.com/" target="_blank" class="button">
+            🚀 Abrir DeepSeek Chat
+        </a>
+
+        <p style="margin-top: 20px; color: #666;">
+            ⭐ La IA te guiará paso a paso y verificará tu respuesta
+        </p>
+    </div>
+
+    <script>
+        function copyToClipboard() {
+            const text = document.getElementById('text-to-copy').textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('¡Texto copiado! Ahora pégalo en DeepSeek Chat');
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+    </script>
+</body>
+</html>
